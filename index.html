@@ -118,6 +118,18 @@ nav ul a[aria-current]{color:var(--green);font-weight:600}
 .vthumb .net{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px}
 .subh1{margin-top:clamp(24px,3vw,40px)!important}
 #etapa{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.homeh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;border-top:2px solid var(--ink);padding-top:10px;margin:0 0 14px}
+.homeh h2{font-size:clamp(26px,3vw,34px);line-height:1;margin:0;color:var(--green)}
+.homeh a{color:var(--soft);font-size:15px;text-decoration:none;padding:8px 0}
+.homeh a:hover{color:var(--green);text-decoration:underline}
+.hstrip+.homeh{margin-top:clamp(32px,4vw,48px)}
+.hstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
+.hv{text-decoration:none;display:block}
+.hv .vthumb{margin-bottom:8px}
+.hv b{display:block;font-size:15px;line-height:1.3;color:var(--ink)}
+.hv span{display:block;font-size:13px;color:var(--green);font-weight:600;padding-top:2px}
+.hv:hover b{color:var(--green)}
+@media(max-width:760px){.hstrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .subh{font-size:clamp(36px,4.4vw,52px);line-height:1;margin:clamp(56px,7vw,96px) 0 10px;color:var(--green);border-top:2px solid var(--ink);padding-top:14px}
 .vthumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#004101,#0d2a0e);margin-bottom:12px;overflow:hidden}
 .card .vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0}
@@ -246,6 +258,9 @@ footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;max-width:124
   <nav class="menu" aria-label="Seções">
    <a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#tcc">TCC</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
   </nav>
+  <div class="homeh"><h2 class="cond">No estágio</h2><a href="#projetos">Ver todos os vídeos do estágio</a></div>
+  <div class="hstrip" id="hetapa"></div>
+  <div class="homeh"><h2 class="cond">Curtas, documentários e clipes</h2><a href="#projetos">Ver todos os projetos</a></div>
   <div class="sheet" id="sheet" aria-label="Um frame de cada projeto"></div>
  </div>
 </section>
@@ -435,6 +450,12 @@ document.getElementById('reels').innerHTML=reels.map(e=>`
   <p class="roles">${esc(e.r)}</p>
   <p class="kind">Grupo Etapa, ${esc(e.y)}</p>
  </a>`).join('');
+document.getElementById('hetapa').innerHTML=etapa.map(e=>`
+ <a class="hv" href="https://youtu.be/${e.v}" target="_blank" rel="noopener">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/${e.v}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">${yt}</span></div>
+  <b>${esc(e.t)}</b><span>${esc(e.r)}, ${esc(e.y)}</span>
+ </a>`).join('');
+document.querySelectorAll('#hetapa .vthumb img').forEach(im=>{const off=()=>im.remove();if(im.complete&&!im.naturalWidth)off();else im.addEventListener('error',off)});
 const eg=document.getElementById('etapa');
 eg.innerHTML=etapa.map(e=>`
  <a class="card vcard" href="https://youtu.be/${e.v}" target="_blank" rel="noopener" style="--c:#004101">
